@@ -1,0 +1,118 @@
+databaseChangeLog:
+  - logicalFilePath: db/changelog/db.changelog-master.yaml
+  - changeSet:
+      id: 003-create-organisation-cert-registration
+      author: basiladze-gt
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: organisation_cert_registration
+      changes:
+        - createTable:
+            tableName: organisation_cert_registration
+            columns:
+              - column:
+                  name: id
+                  type: varchar(36)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp
+                  constraints:
+                    nullable: false
+              - column:
+                  name: callback_response_id
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: operation_id
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: correlation_id
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: participant_id
+                  type: varchar(256)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: participant_wallet_id
+                  type: varchar(256)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: organisation_id
+                  type: varchar(128)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: album_version
+                  type: varchar(32)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: organisation_status
+                  type: varchar(64)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: wallet_status
+                  type: varchar(64)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: agreement_number
+                  type: varchar(128)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: agreement_date
+                  type: date
+                  constraints:
+                    nullable: false
+              - column:
+                  name: dc_account_number
+                  type: varchar(64)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: additional_info
+                  type: varchar(1024)
+              - column:
+                  name: message_creation_date_time
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: additional_parameters
+                  type: clob
+        - createIndex:
+            tableName: organisation_cert_registration
+            indexName: uk_org_cert_registration_correlation_id
+            unique: true
+            columns:
+              - column:
+                  name: correlation_id
+        - addUniqueConstraint:
+            tableName: organisation_cert_registration
+            columnNames: callback_response_id
+            constraintName: uk_org_cert_registration_callback_response
+        - addForeignKeyConstraint:
+            baseTableName: organisation_cert_registration
+            baseColumnNames: callback_response_id
+            constraintName: fk_org_cert_registration_callback_response
+            referencedTableName: callback_response
+            referencedColumnNames: id

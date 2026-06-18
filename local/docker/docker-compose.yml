@@ -1,0 +1,16 @@
+name: pcr-connect-adp
+
+services:
+
+  pcr-connect-adp-oracle:
+    image: gvenzl/oracle-free:23-slim
+    container_name: pcr-connect-adp-oracle
+    environment:
+      ORACLE_PASSWORD: pcr_connect_adp_admin
+    ports:
+      - "1521:1521"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 10

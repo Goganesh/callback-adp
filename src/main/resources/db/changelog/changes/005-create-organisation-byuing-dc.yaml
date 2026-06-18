@@ -1,0 +1,130 @@
+databaseChangeLog:
+  - logicalFilePath: db/changelog/db.changelog-master.yaml
+  - changeSet:
+      id: 005-create-organisation-buying-dc
+      author: basiladze-gt
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: organisation_buying_dc
+      changes:
+        - createTable:
+            tableName: organisation_buying_dc
+            columns:
+              - column:
+                  name: id
+                  type: varchar(36)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp
+                  constraints:
+                    nullable: false
+              - column:
+                  name: callback_response_id
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: message_id
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: message_creation_date_time
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: from_participant_id
+                  type: varchar(256)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: to_participant_id
+                  type: varchar(256)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: operation_id
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: total_amount
+                  type: decimal(18, 2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: total_amount_currency
+                  type: varchar(3)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: settlement_date_time
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: buyer_organisation_id
+                  type: varchar(256)
+              - column:
+                  name: buyer_wallet_id
+                  type: varchar(256)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: buyer_dc_account_number
+                  type: varchar(20)
+              - column:
+                  name: seller_financial_intermediary_id
+                  type: varchar(256)
+              - column:
+                  name: seller_wallet_id
+                  type: varchar(256)
+              - column:
+                  name: seller_dc_account_number
+                  type: varchar(20)
+              - column:
+                  name: intermediary_id
+                  type: varchar(256)
+              - column:
+                  name: buyer_bank_account_number
+                  type: varchar(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: buyer_bank_account_scheme
+                  type: varchar(16)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: buyer_bank_clearing_system
+                  type: varchar(5)
+              - column:
+                  name: buyer_bank_member_id
+                  type: varchar(9)
+              - column:
+                  name: dl_digest_record
+                  type: clob
+              - column:
+                  name: dl_digest_signature
+                  type: clob
+        - addUniqueConstraint:
+            tableName: organisation_buying_dc
+            columnNames: callback_response_id
+            constraintName: uk_org_buying_dc_callback_response
+        - addForeignKeyConstraint:
+            baseTableName: organisation_buying_dc
+            baseColumnNames: callback_response_id
+            constraintName: fk_org_buying_dc_callback_response
+            referencedTableName: callback_response
+            referencedColumnNames: id

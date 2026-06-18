@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: pcr-connect-adp
+  datasource:
+    url: ${DB_URL:jdbc:oracle:thin:@localhost:1521/FREE}
+    username: ${DB_USERNAME:system}
+    password: ${DB_PASSWORD:pcr_connect_adp_admin}
+    driver-class-name: oracle.jdbc.OracleDriver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate.jdbc.fetch_size: 250
+  liquibase:
+    enabled: true
+    change-log: classpath:/db/changelog/db.changelog-master.yaml
+
+springdoc:
+  api-docs:
+    enabled: ${OPENAPI_SPEC_ENABLED:true}
+  swagger-ui:
+    enabled: ${OPENAPI_SPEC_ENABLED:true}
+
+app:
+  cbdc-message-validation:
+    schemas:
+      - callback-type: OrganisationBuyingDC
+        album-version: "2024.03"
+        path: xsd/cbdc/2024.03/cbdc.777.001.04_OrganisationDCBuyingNotification_2024.03.xsd
+      - callback-type: OrganisationSellingDC
+        album-version: "2024.03"
+        path: xsd/cbdc/2024.03/cbdc.777.001.04_OrganisationDCSellingNotification_2024.03.xsd
+      - callback-type: OrganisationSellingDCPossibilityResponse
+        album-version: "2024.03"
+        path: xsd/cbdc/2024.03/cbdc.013.001.04_OrganisationDCSellingPossibilityResponse_2024.03.xsd
+  security:
+    callback:
+      username: ${CALLBACK_BASIC_AUTH_USERNAME:callback}
+      password: ${CALLBACK_BASIC_AUTH_PASSWORD:callback}
+    ms:
+      username: ${MS_BASIC_AUTH_USERNAME:ms}
+      password: ${MS_BASIC_AUTH_PASSWORD:ms}

@@ -1,0 +1,63 @@
+databaseChangeLog:
+  - logicalFilePath: db/changelog/db.changelog-master.yaml
+  - changeSet:
+      id: 001-create-callback-response
+      author: basiladze-gt
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: callback_response
+      changes:
+        - createTable:
+            tableName: callback_response
+            columns:
+              - column:
+                  name: id
+                  type: varchar(36)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: callback_type
+                  type: varchar(128)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: reference_id
+                  type: varchar(128)
+              - column:
+                  name: correlation_id
+                  type: varchar(36)
+              - column:
+                  name: status
+                  type: varchar(16)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: album_version
+                  type: varchar(32)
+              - column:
+                  name: payload
+                  type: clob
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp
+                  constraints:
+                    nullable: false
+        - createIndex:
+            tableName: callback_response
+            indexName: idx_callback_response_type_correlation_created
+            unique: true
+            columns:
+              - column:
+                  name: callback_type
+              - column:
+                  name: correlation_id

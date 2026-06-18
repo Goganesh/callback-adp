@@ -1,0 +1,92 @@
+databaseChangeLog:
+  - logicalFilePath: db/changelog/db.changelog-master.yaml
+  - changeSet:
+      id: 004-create-callback-error
+      author: basiladze-gt
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: callback_error
+      changes:
+        - createTable:
+            tableName: callback_error
+            columns:
+              - column:
+                  name: id
+                  type: varchar(36)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp
+                  constraints:
+                    nullable: false
+              - column:
+                  name: callback_response_id
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: operation_id
+                  type: varchar(36)
+              - column:
+                  name: correlation_id
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: callback_type
+                  type: varchar(128)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: code
+                  type: varchar(64)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: pcr_code
+                  type: varchar(64)
+              - column:
+                  name: error_message
+                  type: clob
+                  constraints:
+                    nullable: false
+              - column:
+                  name: album_version
+                  type: varchar(32)
+              - column:
+                  name: limit_information
+                  type: varchar(256)
+              - column:
+                  name: operation_information_kv
+                  type: clob
+              - column:
+                  name: message_creation_date_time
+                  type: timestamp with time zone
+              - column:
+                  name: additional_parameters
+                  type: clob
+        - createIndex:
+            tableName: callback_error
+            indexName: idx_callback_error_correlation_id
+            columns:
+              - column:
+                  name: correlation_id
+        - addUniqueConstraint:
+            tableName: callback_error
+            columnNames: callback_response_id
+            constraintName: uk_callback_error_callback_response
+        - addForeignKeyConstraint:
+            baseTableName: callback_error
+            baseColumnNames: callback_response_id
+            constraintName: fk_callback_error_callback_response
+            referencedTableName: callback_response
+            referencedColumnNames: id
