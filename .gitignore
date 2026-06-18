@@ -1,0 +1,26 @@
+# Maven / build
+target/
+.flattened-pom.xml
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs / runtime
+*.log
+logs/
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Temporary JAXB metadata if generation is accidentally pointed at src/main/java
+src/main/java/META-INF/
